@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2 class="mb-4">Recent Posts</h2>
+        {% if posts %}
+            {% for post in posts %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <p class="card-text">{{ post.text }}</p>
+                        <p class="card-text text-muted small">Posted by user ID {{ post.user_id }} on {{ post.created_at }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No posts available.</p>
+        {% endif %}
+    </div>
+    <div class="col-md-4">
+        <h2 class="mb-4">Products</h2>
+        {% if products %}
+            <ul class="list-group">
+            {% for product in products %}
+                <li class="list-group-item">
+                    <h5 class="mb-1">{{ product.name }}</h5>
+                    <p class="mb-1">Price: ${{ product.price }} | Weight: {{ product.weight }}kg</p>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No products available.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
